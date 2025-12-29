@@ -1,0 +1,2330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Final Physical Assessment</title>
+<style>
+    :root{
+        --bg:#050510;
+        --card:#111827;
+        --accent:#10b981;
+        --accent2:#6366f1;
+        --danger:#ef4444;
+        --text:#f9fafb;
+        --muted:#9ca3af;
+    }
+    *{box-sizing:border-box;margin:0;padding:0;}
+    body{
+        font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+        background:radial-gradient(circle at top,#111827,#020617 45%,#02010a);
+        color:var(--text);
+        min-height:100vh;
+        display:flex;
+        flex-direction:column;
+    }
+    header{
+        padding:12px 14px;
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        position:sticky;
+        top:0;
+        z-index:50;
+        background:linear-gradient(to right,#020617ee,#020617ee);
+        backdrop-filter:blur(10px);
+        border-bottom:1px solid #1f2933;
+    }
+    .title-wrapper{
+        display:flex;
+        align-items:center;
+        gap:10px;
+        flex-wrap:wrap;
+    }
+    .final-title{
+        display:flex;
+        align-items:baseline;
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .final-main{
+        font-size:1.7rem;
+        font-weight:900;
+        letter-spacing:0.12em;
+        text-transform:uppercase;
+        background:conic-gradient(from 0deg,#f97316,#22c55e,#06b6d4,#6366f1,#ec4899,#f97316);
+        background-size:200% 200%;
+        -webkit-background-clip:text;
+        color:transparent;
+        animation:spinRGB 3s linear infinite,pulseFinal 1.8s ease-in-out infinite;
+    }
+    .final-sub{
+        font-size:0.95rem;
+        font-weight:700;
+        color:#e5e7eb;
+        letter-spacing:0.04em;
+    }
+    .rgb-sub{
+        font-size:0.75rem;
+        font-weight:700;
+        padding:3px 9px;
+        border-radius:999px;
+        border:1px solid rgba(148,163,184,0.7);
+        background:radial-gradient(circle at 0 0,rgba(59,130,246,0.5),transparent 55%);
+        box-shadow:0 0 10px rgba(59,130,246,0.4);
+        text-shadow:0 0 6px rgba(37,99,235,0.9);
+        animation:pulseSub 1.8s infinite ease-in-out;
+        cursor:pointer;
+        position:relative;
+        overflow:hidden;
+    }
+    .rgb-sub::after{
+        content:"Move mouse & click";
+        position:absolute;
+        bottom:-1.2rem;
+        left:50%;
+        transform:translateX(-50%);
+        font-size:0.6rem;
+        color:#9ca3af;
+        opacity:0.8;
+        white-space:nowrap;
+    }
+    @keyframes spinRGB{
+        0%{background-position:0% 50%;transform:rotate(0deg);}
+        50%{background-position:100% 50%;transform:rotate(1deg);}
+        100%{background-position:0% 50%;transform:rotate(0deg);}
+    }
+    @keyframes pulseFinal{
+        0%,100%{transform:scale(1);}
+        50%{transform:scale(1.06);}
+    }
+    @keyframes pulseSub{
+        0%,100%{transform:scale(1);box-shadow:0 0 10px rgba(59,130,246,0.4);}
+        50%{transform:scale(1.07);box-shadow:0 0 18px rgba(59,130,246,0.8);}
+    }
+
+    .controls{
+        display:flex;
+        gap:6px;
+        align-items:center;
+        flex-wrap:wrap;
+    }
+    select,button,input[type="number"],input[type="range"]{
+        background:#020617;
+        color:var(--text);
+        border:1px solid #374151;
+        border-radius:8px;
+        padding:5px 8px;
+        font-size:0.8rem;
+    }
+    button{
+        cursor:pointer;
+        background:linear-gradient(135deg,var(--accent2),var(--accent));
+        border:none;
+        font-weight:600;
+        display:inline-flex;
+        align-items:center;
+        gap:4px;
+        box-shadow:0 8px 20px rgba(79,70,229,0.4);
+        transition:transform 0.1s ease,box-shadow 0.1s ease,filter 0.15s ease;
+    }
+    button:hover{transform:translateY(-1px);filter:brightness(1.05);}
+    button:active{transform:translateY(1px);box-shadow:0 4px 10px rgba(79,70,229,0.3);}
+
+    main{
+        flex:1;
+        display:flex;
+        gap:12px;
+        padding:10px;
+        overflow:hidden;
+    }
+    .left-col{
+        flex:2.1;
+        min-width:0;
+        display:flex;
+        flex-direction:column;
+        gap:8px;
+    }
+    .right-col{
+        flex:1.1;
+        min-width:260px;
+        max-width:380px;
+        display:flex;
+        flex-direction:column;
+        gap:10px;
+    }
+    .card{
+        background:radial-gradient(circle at top left,#111827,#020617);
+        border-radius:14px;
+        border:1px solid #1f2937;
+        box-shadow:0 18px 40px rgba(15,23,42,0.75);
+        padding:10px 12px;
+    }
+    .mode-tabs{
+        display:flex;
+        gap:6px;
+        margin-bottom:6px;
+        flex-wrap:wrap;
+    }
+    .tab-btn{
+        flex:1;
+        justify-content:center;
+        background:#020617;
+        border:1px solid #374151;
+        box-shadow:none;
+        font-size:0.8rem;
+        padding:6px 4px;
+    }
+    .tab-btn.active{
+        background:linear-gradient(135deg,#6366f1,#22c55e);
+        box-shadow:0 8px 20px rgba(79,70,229,0.6);
+    }
+    .mode-panel{display:none;}
+    .mode-panel.active{display:block;}
+
+    .question-area{
+        max-height:60vh;
+        overflow-y:auto;
+        padding-right:4px;
+        scroll-behavior:smooth;
+    }
+    .question-text{
+        font-size:0.95rem;
+        margin-bottom:8px;
+        line-height:1.4;
+    }
+    .answers{
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+        margin-bottom:6px;
+    }
+    .answer-option{
+        display:flex;
+        align-items:flex-start;
+        gap:6px;
+        padding:7px 9px;
+        border-radius:10px;
+        border:1px solid #374151;
+        cursor:pointer;
+        background:#020617;
+        transition:background 0.15s ease,border-color 0.15s ease,transform 0.05s ease;
+    }
+    .answer-option:hover{background:#0b1220;}
+    .answer-option.correct{
+        border-color:#22c55e;
+        background:rgba(34,197,94,0.12);
+        animation:correctFlash 0.4s ease;
+    }
+    .answer-option.incorrect{
+        border-color:#ef4444;
+        background:rgba(239,68,68,0.12);
+        animation:incorrectShake 0.35s ease;
+    }
+    @keyframes correctFlash{
+        0%{box-shadow:0 0 0 rgba(34,197,94,0.0);}
+        50%{box-shadow:0 0 18px rgba(34,197,94,0.9);}
+        100%{box-shadow:0 0 0 rgba(34,197,94,0.0);}
+    }
+    @keyframes incorrectShake{
+        0%,100%{transform:translateX(0);}
+        20%{transform:translateX(-4px);}
+        40%{transform:translateX(4px);}
+        60%{transform:translateX(-3px);}
+        80%{transform:translateX(3px);}
+    }
+    .answer-letter{
+        font-weight:700;
+        color:var(--accent2);
+        min-width:16px;
+    }
+    .explanation{
+        font-size:0.8rem;
+        color:var(--muted);
+        margin:4px 0 6px;
+    }
+    .status-bar{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:0.75rem;
+        color:var(--muted);
+        gap:6px;
+        flex-wrap:wrap;
+    }
+    .progress-wrap{
+        flex:1;
+        background:#020617;
+        border-radius:999px;
+        overflow:hidden;
+        border:1px solid #374151;
+        height:8px;
+    }
+    .progress-inner{
+        height:100%;
+        width:0%;
+        background:linear-gradient(90deg,#22c55e,#eab308,#ef4444);
+        transition:width 0.2s ease;
+    }
+    .pill{
+        padding:3px 7px;
+        border-radius:999px;
+        border:1px solid #374151;
+        background:#020617;
+        display:inline-flex;
+        align-items:center;
+        gap:4px;
+    }
+    .pill span.value{font-weight:600;color:#e5e7eb;}
+    .timer-pill{border-color:#22c55e;}
+    .timer-danger{border-color:var(--danger);color:#fecaca;animation:blinkTimer 0.5s infinite;}
+    @keyframes blinkTimer{
+        0%,100%{background:#020617;}
+        50%{background:rgba(239,68,68,0.25);}
+    }
+
+    .tts-controls{
+        display:flex;
+        flex-direction:column;
+        gap:6px;
+    }
+    .tts-row{
+        display:flex;
+        align-items:center;
+        gap:6px;
+        font-size:0.75rem;
+        color:var(--muted);
+    }
+    .tts-row label{min-width:54px;}
+
+    .pet-card{
+        display:flex;
+        gap:8px;
+        align-items:center;
+    }
+    .pet-avatar{
+        width:56px;
+        height:56px;
+        border-radius:18px;
+        background:radial-gradient(circle at 30% 20%,#facc15,#f97316 40%,#7c2d12);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        position:relative;
+        overflow:hidden;
+        box-shadow:0 0 18px rgba(234,179,8,0.7);
+        animation:petBreath 3s infinite ease-in-out;
+    }
+    @keyframes petBreath{
+        0%,100%{transform:scale(1);}
+        50%{transform:scale(1.05);}
+    }
+    .pet-face{
+        width:36px;
+        height:36px;
+        border-radius:50%;
+        background:radial-gradient(circle at 30% 20%,#fefce8,#fef08a 35%,#facc15 80%);
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        position:relative;
+    }
+    .eye{
+        width:6px;
+        height:6px;
+        border-radius:50%;
+        background:#111827;
+        position:absolute;
+        top:12px;
+    }
+    .eye.left{left:8px;}
+    .eye.right{right:8px;}
+    .mouth{
+        position:absolute;
+        bottom:8px;
+        width:14px;
+        height:8px;
+        border-bottom:2px solid #111827;
+        border-radius:0 0 999px 999px;
+    }
+    .pet-badge{
+        position:absolute;
+        bottom:3px;
+        right:3px;
+        font-size:0.55rem;
+        background:#111827aa;
+        padding:2px 5px;
+        border-radius:999px;
+        border:1px solid rgba(248,250,252,0.2);
+    }
+    .pet-info{
+        flex:1;
+        font-size:0.75rem;
+    }
+    .pet-info strong{color:#e5e7eb;}
+    .pet-bar{
+        margin-top:4px;
+        background:#020617;
+        border-radius:999px;
+        overflow:hidden;
+        border:1px solid #374151;
+        height:6px;
+    }
+    .pet-bar-inner{
+        height:100%;
+        width:0%;
+        background:linear-gradient(90deg,#22c55e,#a855f7);
+        transition:width 0.2s ease;
+    }
+    .pet-mood{
+        margin-top:4px;
+        color:var(--muted);
+    }
+    .pet-mood span{color:#fbbf24;font-weight:600;}
+
+    .flashcard-front,.flashcard-back{
+        min-height:100px;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        text-align:center;
+        padding:8px;
+    }
+    .flashcard-back{color:#a7f3d0;}
+    .flashcard-meta{
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        font-size:0.75rem;
+        color:var(--muted);
+        margin-top:6px;
+    }
+    .tag{
+        font-size:0.7rem;
+        padding:2px 6px;
+        border-radius:999px;
+        background:#020617;
+        border:1px solid #374151;
+        text-transform:uppercase;
+    }
+
+    .celebration{
+        pointer-events:none;
+        position:fixed;
+        inset:0;
+        display:flex;
+        align-items:center;
+        justify-content:center;
+        z-index:999;
+        opacity:0;
+        transition:opacity 0.25s ease;
+    }
+    .celebration.show{opacity:1;}
+    .celebration-burst{
+        width:140px;
+        height:140px;
+        border-radius:50%;
+        background:radial-gradient(circle,#22c55e,#16a34a 50%,transparent 70%);
+        box-shadow:0 0 40px rgba(34,197,94,0.85);
+        animation:burst 0.7s ease-out forwards;
+    }
+    @keyframes burst{
+        0%{transform:scale(0);}
+        60%{transform:scale(1.1);}
+        100%{transform:scale(0);}
+    }
+
+    .amer-flash{
+        position:fixed;
+        pointer-events:none;
+        font-size:0.75rem;
+        font-weight:600;
+        color:#f9fafb;
+        padding:3px 6px;
+        border-radius:999px;
+        background:rgba(15,23,42,0.9);
+        border:1px solid rgba(148,163,184,0.6);
+        box-shadow:0 0 10px rgba(59,130,246,0.8);
+        transform:translate(-50%,-50%);
+        opacity:0;
+        animation:amerPop 1.1s ease-out forwards;
+        z-index:1000;
+    }
+    @keyframes amerPop{
+        0%{transform:translate(-50%,-50%) scale(0.6);opacity:0;}
+        20%{opacity:1;}
+        70%{transform:translate(-50%,-70%) scale(1);}
+        100%{transform:translate(-50%,-90%) scale(0.9);opacity:0;}
+    }
+    .amer-flash span.hearts{
+        margin-left:4px;
+    }
+
+    @media(max-width:900px){
+        main{flex-direction:column;}
+        .right-col{max-width:none;}
+    }
+    @media(max-width:600px){
+        header{flex-direction:column;align-items:flex-start;gap:6px;}
+        .controls{width:100%;justify-content:flex-start;}
+    }
+
+    ::-webkit-scrollbar{width:5px;}
+    ::-webkit-scrollbar-track{background:#020617;}
+    ::-webkit-scrollbar-thumb{background:#4b5563;border-radius:999px;}
+    ::-webkit-scrollbar-thumb:hover{background:#6b7280;}
+</style>
+</head>
+<body>
+<header>
+    <div class="title-wrapper">
+        <div class="final-title">
+            <div class="final-main">FINAL</div>
+            <div class="final-sub">Physical Assessment</div>
+        </div>
+        <div id="amerMouse" class="rgb-sub">AMER ALSHARIF</div>
+    </div>
+    <div class="controls">
+        <select id="modeSelect">
+            <option value="quiz">Quiz Challenge</option>
+            <option value="flash">Flashcards</option>
+            <option value="review">Review</option>
+        </select>
+        <label style="font-size:0.75rem;color:#9ca3af;">
+            Qs:
+            <input type="number" id="qCount" min="5" max="150" value="40" style="width:64px;">
+        </label>
+        <label style="font-size:0.75rem;color:#9ca3af;">
+            Timer:
+            <input type="number" id="timerInput" min="0" max="3600" value="900" style="width:72px;">
+        </label>
+        <button id="startBtn">Start</button>
+    </div>
+</header>
+
+<main>
+    <section class="left-col">
+        <div class="card">
+            <div class="mode-tabs">
+                <button class="tab-btn active" data-tab="quizTab">Quiz</button>
+                <button class="tab-btn" data-tab="flashTab">Flashcards</button>
+                <button class="tab-btn" data-tab="reviewTab">Review</button>
+            </div>
+
+            <!-- QUIZ PANEL -->
+            <div id="quizTab" class="mode-panel active">
+                <div class="status-bar" style="margin-bottom:6px;">
+                    <div class="pill">
+                        Q <span id="qIndex">0</span>/<span id="qTotal">0</span>
+                    </div>
+                    <div class="progress-wrap">
+                        <div id="progressInner" class="progress-inner"></div>
+                    </div>
+                    <div class="pill">
+                        Score <span class="value" id="scoreVal">0</span>
+                    </div>
+                    <div class="pill">
+                        Combo <span class="value" id="comboVal">0</span>
+                    </div>
+                    <div class="pill timer-pill" id="timerPill">
+                        ⏱ <span class="value" id="timerVal">--</span>
+                    </div>
+                </div>
+                <div class="question-area" id="quizArea">
+                    <div class="question-text" id="questionText">
+                        Press “Start” to begin your quiz challenge.
+                    </div>
+                    <div class="answers" id="answersContainer"></div>
+                    <div class="explanation" id="explanation"></div>
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:6px;gap:6px;flex-wrap:wrap;">
+                        <button id="speakBtn" style="background:#0f172a;border:1px solid #374151;box-shadow:none;">
+                            🔊 Read Q + options
+                        </button>
+                        <div style="display:flex;gap:6px;">
+                            <button id="skipBtn" style="background:#0f172a;border:1px solid #374151;box-shadow:none;">Skip</button>
+                            <button id="nextBtn">Next ➜</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FLASHCARDS PANEL -->
+            <div id="flashTab" class="mode-panel">
+                <div class="question-area" id="flashArea">
+                    <div class="question-text" id="flashText">
+                        Press “Start” then switch to Flashcards to begin.
+                    </div>
+                    <div class="flashcard-front" id="flashFront" style="display:none;"></div>
+                    <div class="flashcard-back" id="flashBack" style="display:none;"></div>
+                    <div class="flashcard-meta" id="flashMeta" style="display:none;">
+                        <span id="flashIndex">0 / 0</span>
+                        <span class="tag" id="flashTag">Topic</span>
+                    </div>
+                    <div style="display:flex;justify-content:space-between;gap:6px;margin-top:8px;flex-wrap:wrap;">
+                        <button id="flashPrev" style="flex:1;background:#0f172a;border:1px solid #374151;box-shadow:none;">Prev</button>
+                        <button id="flashFlip" style="flex:1;">Flip</button>
+                        <button id="flashNext" style="flex:1;background:#0f172a;border:1px solid #374151;box-shadow:none;">Next</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- REVIEW PANEL -->
+            <div id="reviewTab" class="mode-panel">
+                <div class="question-area" id="reviewArea">
+                    <div class="question-text" style="margin-bottom:6px;">
+                        Review mode: scroll through all questions with answers.
+                    </div>
+                    <div id="reviewList" style="font-size:0.85rem;display:flex;flex-direction:column;gap:8px;"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <aside class="right-col">
+        <div class="card">
+            <h3 style="font-size:0.9rem;margin-bottom:6px;">Text‑to‑Speech (English)</h3>
+            <div class="tts-controls">
+                <div class="tts-row">
+                    <label for="voiceSelect">Voice</label>
+                    <select id="voiceSelect" style="flex:1;"></select>
+                </div>
+                <div class="tts-row">
+                    <label for="rateRange">Rate</label>
+                    <input id="rateRange" type="range" min="0.6" max="1.6" step="0.05" value="1" />
+                    <span id="rateLabel">1.0</span>
+                </div>
+                <div class="tts-row">
+                    <label for="pitchRange">Pitch</label>
+                    <input id="pitchRange" type="range" min="0.5" max="1.8" step="0.1" value="1" />
+                    <span id="pitchLabel">1.0</span>
+                </div>
+                <div class="tts-row">
+                    <label for="volRange">Vol</label>
+                    <input id="volRange" type="range" min="0.1" max="1" step="0.05" value="1" />
+                    <span id="volLabel">1.0</span>
+                </div>
+                <div style="display:flex;gap:6px;margin-top:4px;">
+                    <button id="speakQuestionOnly" style="flex:1;background:#0f172a;border:1px solid #374151;box-shadow:none;">Read Q</button>
+                    <button id="speakAnswersOnly" style="flex:1;background:#0f172a;border:1px solid #374151;box-shadow:none;">Read options</button>
+                </div>
+                <div style="display:flex;gap:6px;margin-top:4px;">
+                    <button id="stopSpeak" style="flex:1;background:#0f172a;border:1px solid #374151;box-shadow:none;">Stop</button>
+                    <button id="testVoice" style="flex:1;">Test</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3 style="font-size:0.9rem;margin-bottom:4px;">Gamification & Stats</h3>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px;font-size:0.75rem;">
+                <div class="pill">XP <span class="value" id="xpVal">0</span></div>
+                <div class="pill">Level <span class="value" id="levelVal">1</span></div>
+                <div class="pill">Best Streak <span class="value" id="bestComboVal">0</span></div>
+                <div class="pill">Accuracy <span class="value" id="accVal">0%</span></div>
+            </div>
+            <div class="pet-card">
+                <div class="pet-avatar" id="petAvatar">
+                    <div class="pet-face" id="petFace">
+                        <div class="eye left" id="eyeLeft"></div>
+                        <div class="eye right" id="eyeRight"></div>
+                        <div class="mouth" id="petMouth"></div>
+                    </div>
+                    <div class="pet-badge" id="petBadge">Egg</div>
+                </div>
+                <div class="pet-info">
+                    <div><strong id="petName">Pulse Fox</strong></div>
+                    <div class="pet-mood">Mood: <span id="petMoodText">Calm</span></div>
+                    <div class="pet-bar">
+                        <div class="pet-bar-inner" id="petBarInner"></div>
+                    </div>
+                </div>
+            </div>
+            <p style="font-size:0.7rem;color:var(--muted);margin-top:6px;">
+                Answer quickly and correctly to earn XP, grow your companion, and unlock higher levels.
+            </p>
+        </div>
+    </aside>
+</main>
+
+<div id="celebration" class="celebration">
+    <div class="celebration-burst"></div>
+</div>
+
+<script>
+/* Full question bank from your PA-FINAL plus definitions. [file:1] */
+const questionBank = [
+    {
+        q:"Who is responsible for loss of skin color?",
+        options:["Hemoglobin","Melanin","Keratin","Collagen"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Hypopigmentation is best defined as:",
+        options:["Increase of color","Loss of color","Dry skin","Bluish discoloration"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Hyperpigmentation means:",
+        options:["Loss of color","Increase of color","Dry skin","Oily skin"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Xerosis is:",
+        options:["Dry skin","Oily skin","Shaggy hair","Blue discoloration"],
+        answer:0,
+        topic:"Skin"
+    },
+    {
+        q:"Seborrhea refers to:",
+        options:["Dry skin","Oily skin","Bluish color","Patchy depigmentation"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Alopecia is:",
+        options:["Significant loss of hair","Excessive hair growth","Dry scalp","Oily scalp"],
+        answer:0,
+        topic:"Hair"
+    },
+    {
+        q:"Hirsutism is:",
+        options:["Significant hair loss","Shaggy or excessive hair","Brittle hair","Gray hair"],
+        answer:1,
+        topic:"Hair"
+    },
+    {
+        q:"Vitiligo is:",
+        options:[
+            "Complete absence of melanin pigment in patchy areas",
+            "Increased melanin in one region",
+            "Localized inflammation only",
+            "Dry scale over extensor surfaces"
+        ],
+        answer:0,
+        topic:"Skin"
+    },
+    {
+        q:"A mole (nevus) is:",
+        options:[
+            "A clump of melanocytes",
+            "A clump of keratinocytes",
+            "Dilated venules",
+            "Localized edema"
+        ],
+        answer:0,
+        topic:"Skin"
+    },
+    {
+        q:"Erythema represents:",
+        options:[
+            "Hyperemia in dilated superficial capillaries",
+            "Absence of melanin",
+            "Fluid accumulation",
+            "Bluish mottled color"
+        ],
+        answer:0,
+        topic:"Skin"
+    },
+    {
+        q:"Cyanosis is:",
+        options:[
+            "Bluish mottled color, often seen in lips",
+            "Red, warm skin",
+            "Yellowing of sclera",
+            "Patchy white areas"
+        ],
+        answer:0,
+        topic:"Skin"
+    },
+    {
+        q:"Hypothermia indicates:",
+        options:[
+            "Generalized coolness of the body",
+            "Fever",
+            "Localized warmth only",
+            "Dryness of skin"
+        ],
+        answer:0,
+        topic:"Thermoregulation"
+    },
+    {
+        q:"Hyperthermia occurs typically when:",
+        options:[
+            "Metabolic rate increases",
+            "There is fluid overload",
+            "There is pigment loss",
+            "There is hypoxia"
+        ],
+        answer:0,
+        topic:"Thermoregulation"
+    },
+    {
+        q:"Hirsutism is commonly due to:",
+        options:[
+            "Nutritional deficiency",
+            "Endocrine abnormalities",
+            "Peripheral vascular disease",
+            "Renal failure"
+        ],
+        answer:1,
+        topic:"Hair"
+    },
+    {
+        q:"Normal nail base angle (no clubbing) is approximately:",
+        options:["90 degrees","120 degrees","160 degrees","200 degrees"],
+        answer:2,
+        topic:"Nails"
+    },
+    {
+        q:"Clubbing of the nails is associated with:",
+        options:[
+            "Heart disease, lung cancer, and pulmonary disease",
+            "Dehydration only",
+            "Vitiligo only",
+            "Contact dermatitis"
+        ],
+        answer:0,
+        topic:"Nails"
+    },
+    {
+        q:"Dysphagia refers to:",
+        options:["Difficulty swallowing","Heartburn","Loss of appetite","Vomiting blood"],
+        answer:0,
+        topic:"GI"
+    },
+    {
+        q:"Edema is:",
+        options:[
+            "Accumulation of fluids in tissues",
+            "Increased melanin",
+            "Loss of epidermis",
+            "Hyperemia in capillaries"
+        ],
+        answer:0,
+        topic:"Peripheral"
+    },
+    {
+        q:"Lymphadenopathy is defined as enlargement of lymph nodes:",
+        options:["Less than 0.5 cm","More than 1 cm","More than 5 cm","Any size"],
+        answer:1,
+        topic:"Lymph"
+    },
+    {
+        q:"Normally the trachea is:",
+        options:["Shifted left","Shifted right","Midline","Posterior"],
+        answer:2,
+        topic:"Neck"
+    },
+    {
+        q:"To inspect the thyroid, the patient is asked to:",
+        options:[
+            "Hold breath deeply",
+            "Drink sips of water",
+            "Perform Valsalva maneuver",
+            "Turn head to side"
+        ],
+        answer:1,
+        topic:"Thyroid"
+    },
+    {
+        q:"A normal adult thyroid:",
+        options:[
+            "Is easily palpated",
+            "Is usually not palpable",
+            "Is always enlarged",
+            "Moves opposite with swallowing"
+        ],
+        answer:1,
+        topic:"Thyroid"
+    },
+    {
+        q:"A hard, palpated thyroid suggests:",
+        options:["Infection","Cancer","Goiter only","Normal variant"],
+        answer:1,
+        topic:"Thyroid"
+    },
+    {
+        q:"If the thyroid is enlarged, the nurse should auscultate the carotid for:",
+        options:["Crepitus","Bruit","Click","Snap"],
+        answer:1,
+        topic:"Thyroid"
+    },
+    {
+        q:"Dyspnea is a common symptom of:",
+        options:["Respiratory and cardiac problems","Skin disease","Renal disease only","Eye disease"],
+        answer:0,
+        topic:"Respiratory"
+    },
+    {
+        q:"Orthopnea is difficulty breathing:",
+        options:[
+            "During exercise",
+            "When supine (lying flat)",
+            "Only at night",
+            "Only on exertion"
+        ],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"Correct sequence for lung assessment is:",
+        options:[
+            "Inspection, palpation, percussion, auscultation",
+            "Inspection, percussion, palpation, auscultation",
+            "Auscultation, palpation, percussion, inspection",
+            "Palpation, inspection, auscultation, percussion"
+        ],
+        answer:0,
+        topic:"Lungs"
+    },
+    {
+        q:"AP diameter should be compared to transverse with a ratio approximately:",
+        options:["0.5 to 0.55","0.6 to 0.65","0.7 to 0.75","1.0"],
+        answer:2,
+        topic:"Lungs"
+    },
+    {
+        q:"Symmetric chest expansion is checked at the level of:",
+        options:["T1–T2","T5–T6","T9–T10","L1–L2"],
+        answer:2,
+        topic:"Lungs"
+    },
+    {
+        q:"Hyperresonance on percussion is associated with:",
+        options:["Pleural effusion","Pneumothorax or hyperinflation","Consolidation","Atelectasis"],
+        answer:1,
+        topic:"Lungs"
+    },
+    {
+        q:"Wheezes are commonly associated with:",
+        options:["Asthma","Pneumonia only","Pleural effusion","Bronchitis only"],
+        answer:0,
+        topic:"Lungs"
+    },
+    {
+        q:"Barrel chest is characterized by:",
+        options:[
+            "Equal AP to transverse diameter",
+            "Decreased AP diameter",
+            "Convex sternum",
+            "Concave sternum"
+        ],
+        answer:0,
+        topic:"Thorax"
+    },
+    {
+        q:"Pectus excavatum describes:",
+        options:[
+            "Forward protrusion of sternum",
+            "Sinking or depressed sternum",
+            "Lateral S–shaped curvature",
+            "Posterior curvature"
+        ],
+        answer:1,
+        topic:"Thorax"
+    },
+    {
+        q:"Pectus carinatum describes:",
+        options:[
+            "Forward protrusion of sternum",
+            "Posterior curvature",
+            "Sinking sternum",
+            "Flattened chest"
+        ],
+        answer:0,
+        topic:"Thorax"
+    },
+    {
+        q:"Scoliosis is:",
+        options:[
+            "Lateral S–shaped curvature of the spine",
+            "Exaggerated posterior curvature",
+            "Forward protrusion of sternum",
+            "Flattening of lumbar region"
+        ],
+        answer:0,
+        topic:"Spine"
+    },
+    {
+        q:"Kyphosis is:",
+        options:[
+            "Lateral S–shaped curvature",
+            "Exaggerated posterior curvature of thoracic spine",
+            "Forward curvature of lumbar spine",
+            "Rotation of vertebrae"
+        ],
+        answer:1,
+        topic:"Spine"
+    },
+    {
+        q:"In bronchophony, the patient is asked to say:",
+        options:["E","99","A","O"],
+        answer:1,
+        topic:"Lungs"
+    },
+    {
+        q:"In egophony, the patient is asked to say:",
+        options:["E","99","A","O"],
+        answer:0,
+        topic:"Lungs"
+    },
+    {
+        q:"When palpating carotid arteries, the nurse should:",
+        options:[
+            "Palpate both simultaneously",
+            "Palpate one carotid at a time",
+            "Avoid palpation",
+            "Use deep pressure bilaterally"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"JVP is typically assessed at an angle of:",
+        options:["0 degrees","15 degrees","30 to 45 degrees","90 degrees"],
+        answer:2,
+        topic:"Cardio"
+    },
+    {
+        q:"Normal jugular venous pulsation should be:",
+        options:[
+            "1 cm or less above sternal angle",
+            "2 cm or less above sternal angle",
+            "3–4 cm above sternal angle",
+            "Not visible"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"A thrill is described as:",
+        options:[
+            "Soft heart sound",
+            "Palpable vibration like a purring cat",
+            "Loud murmur",
+            "Weak pulse"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"Aortic valve area is located at:",
+        options:[
+            "2nd right interspace",
+            "2nd left interspace",
+            "5th interspace midclavicular",
+            "Left lower sternal border"
+        ],
+        answer:0,
+        topic:"Cardio"
+    },
+    {
+        q:"Pulmonic valve area is at:",
+        options:[
+            "2nd right interspace",
+            "2nd left interspace",
+            "5th interspace midclavicular",
+            "Left lower sternal border"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"Mitral valve area is best heard at:",
+        options:[
+            "2nd right interspace",
+            "2nd left interspace",
+            "5th interspace left midclavicular line",
+            "Left lower sternal border"
+        ],
+        answer:2,
+        topic:"Cardio"
+    },
+    {
+        q:"Tricuspid valve area is at:",
+        options:[
+            "2nd right interspace",
+            "2nd left interspace",
+            "Left lower sternal border",
+            "5th interspace midclavicular"
+        ],
+        answer:2,
+        topic:"Cardio"
+    },
+    {
+        q:"Heart sound S1 signals:",
+        options:[
+            "Closure of semilunar valves",
+            "Beginning of systole (closure of AV valves)",
+            "End of diastole",
+            "Opening of semilunar valves"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"Heart sound S2 corresponds to:",
+        options:[
+            "Closure of semilunar valves",
+            "Closure of AV valves",
+            "Opening of AV valves",
+            "Rapid filling phase"
+        ],
+        answer:0,
+        topic:"Cardio"
+    },
+    {
+        q:"S3 and S4 are best evaluated with the patient in:",
+        options:[
+            "Supine only",
+            "Left lateral position",
+            "Sitting upright",
+            "Prone position"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"A major risk factor for peripheral vascular disease is:",
+        options:["Diabetes only","Smoking","Vitiligo","Low BMI"],
+        answer:1,
+        topic:"Peripheral"
+    },
+    {
+        q:"Normal capillary refill time in adults is:",
+        options:["1–2 seconds","3–4 seconds","5–7 seconds","More than 7 seconds"],
+        answer:0,
+        topic:"Peripheral"
+    },
+    {
+        q:"The Allen test evaluates:",
+        options:[
+            "Venous valves",
+            "Ulnar artery patency and collateral circulation",
+            "Femoral artery only",
+            "Carotid stenosis"
+        ],
+        answer:1,
+        topic:"Peripheral"
+    },
+    {
+        q:"The liver is located in:",
+        options:[
+            "Right upper quadrant (RUQ)",
+            "Right lower quadrant (RLQ)",
+            "Left upper quadrant (LUQ)",
+            "Left lower quadrant"
+        ],
+        answer:0,
+        topic:"Abdomen"
+    },
+    {
+        q:"The appendix is located in:",
+        options:[
+            "RUQ",
+            "Right lower quadrant (RLQ)",
+            "LUQ",
+            "Midline epigastric"
+        ],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"The spleen is located in:",
+        options:[
+            "RUQ",
+            "RLQ",
+            "Left upper quadrant (LUQ)",
+            "Midline"
+        ],
+        answer:2,
+        topic:"Abdomen"
+    },
+    {
+        q:"Hematemesis may indicate:",
+        options:[
+            "Heartburn",
+            "Stomach or duodenal ulcers and esophageal varices",
+            "Liver enlargement",
+            "Appendicitis"
+        ],
+        answer:1,
+        topic:"GI"
+    },
+    {
+        q:"Correct sequence for abdominal assessment is:",
+        options:[
+            "Inspection, palpation, percussion, auscultation",
+            "Inspection, auscultation, percussion, palpation",
+            "Palpation, percussion, auscultation, inspection",
+            "Auscultation, palpation, percussion, inspection"
+        ],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Normal bowel sounds per minute are:",
+        options:["1–4","5–30","30–60",">60"],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Hyperactive bowel sounds are:",
+        options:[">30 per minute","<5 per minute","Absent","Normal"],
+        answer:0,
+        topic:"Abdomen"
+    },
+    {
+        q:"Hypoactive or absent bowel sounds occur with:",
+        options:[
+            "Normal digestion",
+            "Abdominal surgery or peritoneal inflammation",
+            "Heartburn",
+            "Liver enlargement"
+        ],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Splenic dullness is normally:",
+        options:[
+            "Wider than 7 cm",
+            "Not wider than 7 cm from 9th to 11th intercostal space",
+            "Not palpable",
+            "Only on the right side"
+        ],
+        answer:1,
+        topic:"Spleen"
+    },
+    {
+        q:"CVA tenderness is assessed by:",
+        options:[
+            "Direct finger palpation",
+            "Indirect fist percussion over 12th rib at CVA",
+            "Deep palpation at midline",
+            "Auscultation"
+        ],
+        answer:1,
+        topic:"Renal"
+    },
+    {
+        q:"Deep palpation of the abdomen should be:",
+        options:["2–3 cm","5–8 cm","10–12 cm","Not recommended"],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Inspiratory Arrest (Murphy Sign) indicates:",
+        options:[
+            "Normal liver function",
+            "Inflammation of the gallbladder (cholecystitis)",
+            "Spleen enlargement",
+            "Appendicitis"
+        ],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Normal liver span in adults:",
+        options:["6–12 cm","10–15 cm","3–7 cm","12–18 cm"],
+        answer:0,
+        topic:"Abdomen"
+    },
+    {
+        q:"Anorexia is defined as:",
+        options:["Nausea","Vomiting","Loss of appetite","Diarrhea"],
+        answer:2,
+        topic:"GI"
+    },
+    {
+        q:"The umbilicus is normally:",
+        options:[
+            "Midline and everted",
+            "Midline and inverted",
+            "Deviated to the left",
+            "Deviated to the right"
+        ],
+        answer:1,
+        topic:"Abdomen"
+    },
+    {
+        q:"Flexion is:",
+        options:["Straightening a limb at a joint","Bending a limb at a joint","Moving a limb away from the midline","Moving a limb toward the midline"],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Extension is:",
+        options:["Bending a limb at a joint","Straightening a limb at a joint","Turning the forearm so the palm is up","Raising a body part"],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Abduction is:",
+        options:[
+            "Moving a limb toward the midline of the body",
+            "Moving a limb away from the midline of the body",
+            "Turning the forearm so the palm is down",
+            "Lowering a body part"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Adduction is:",
+        options:[
+            "Moving a limb away from the midline of the body",
+            "Moving a limb toward the midline of the body",
+            "Raising a body part",
+            "Lowering a body part"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Pronation is:",
+        options:[
+            "Turning the forearm so the palm is down",
+            "Turning the forearm so the palm is up",
+            "Moving the arm in a circle around the shoulder",
+            "Moving the head around a central axis"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"Supination is:",
+        options:[
+            "Turning the forearm so the palm is down",
+            "Turning the forearm so the palm is up",
+            "Raising a body part",
+            "Lowering a body part"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Circumduction is:",
+        options:[
+            "Bending a limb at a joint",
+            "Moving the arm in a circle around the shoulder",
+            "Moving the sole of the foot inward at the ankle",
+            "Moving the head around a central axis"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Inversion is:",
+        options:[
+            "Moving the sole of the foot outward at the ankle",
+            "Moving the sole of the foot inward at the ankle",
+            "Raising a body part",
+            "Lowering a body part"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Eversion is:",
+        options:[
+            "Moving the sole of the foot outward at the ankle",
+            "Moving the sole of the foot inward at the ankle",
+            "Moving a limb away from the midline",
+            "Moving the head around a central axis"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"Rotation is:",
+        options:[
+            "Moving the head around a central axis",
+            "Moving the arm in a circle around the shoulder",
+            "Bending a limb at a joint",
+            "Turning the forearm so the palm is up"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"Protraction is:",
+        options:[
+            "Moving a body part backward and parallel to the ground",
+            "Moving a body part forward and parallel to the ground",
+            "Raising a body part",
+            "Lowering a body part"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Retraction is:",
+        options:[
+            "Moving a body part backward and parallel to the ground",
+            "Moving a body part forward and parallel to the ground",
+            "Bending a limb",
+            "Straightening a limb"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"Elevation is:",
+        options:[
+            "Raising a body part",
+            "Lowering a body part",
+            "Moving a limb toward the midline",
+            "Turning the forearm"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"Depression is:",
+        options:[
+            "Raising a body part",
+            "Lowering a body part",
+            "Moving the sole of the foot inward",
+            "Moving a limb away from the midline"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"Ballottement of the Patella is used to:",
+        options:[
+            "Assess for joint instability",
+            "Detect large amounts of fluid in the knee",
+            "Measure limb rotation",
+            "Test ankle mobility"
+        ],
+        answer:1,
+        topic:"MSK"
+    },
+    {
+        q:"In the Ballottement test, you:",
+        options:[
+            "Push the patella sharply against the femur while compressing the suprapatellar pouch",
+            "Pull the patella upward gently",
+            "Rotate the knee externally",
+            "Bend the knee fully to 90 degrees"
+        ],
+        answer:0,
+        topic:"MSK"
+    },
+    {
+        q:"A generalized color change of the skin usually suggests:",
+        options:["Local infection","Trauma","Systemic disease","Normal aging"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Hyperpigmentation is best defined as:",
+        options:["Absence of melanin","Loss of skin moisture","Increase in skin color","Bluish mottling"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Which condition describes oily skin?",
+        options:["Xerosis","Seborrhea","Alopecia","Vitiligo"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Xerosis refers to skin that is:",
+        options:["Oily","Inflamed","Dry","Pigmented"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Which change in a mole is most concerning?",
+        options:["Present since childhood","Uniform color","Sudden bleeding or itching","Small size"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Hirsutism is defined as:",
+        options:[
+            "Loss of scalp hair",
+            "Patchy absence of pigment",
+            "Excessive or shaggy hair growth",
+            "Brittle hair"
+        ],
+        answer:2,
+        topic:"Hair"
+    },
+    {
+        q:"Alopecia refers to:",
+        options:["Excess body hair","Significant hair loss","Oily scalp","White hair patches"],
+        answer:1,
+        topic:"Hair"
+    },
+    {
+        q:"Vitiligo is characterized by:",
+        options:["Yellow discoloration","Bluish tone","Complete absence of melanin","Red lesions"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"A mole (nevus) is best described as:",
+        options:[
+            "Dilated capillaries",
+            "A clump of melanocytes",
+            "Fluid accumulation",
+            "Infection"
+        ],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Erythema occurs due to:",
+        options:[
+            "Decreased oxygen",
+            "Excess bilirubin",
+            "Dilated capillaries",
+            "Lack of melanin"
+        ],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Cyanosis is caused by:",
+        options:[
+            "Increased blood flow",
+            "Decreased perfusion",
+            "Excess melanin",
+            "High bilirubin"
+        ],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Jaundice indicates increased levels of:",
+        options:["Hemoglobin","Melanin","Bilirubin","Oxygen"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Hypothermia refers to:",
+        options:["Fever","Generalized coolness","Infection","Inflammation"],
+        answer:1,
+        topic:"Thermoregulation"
+    },
+    {
+        q:"Hyperthermia commonly occurs with:",
+        options:["Fever or exercise","Shock","Liver failure","Vitiligo"],
+        answer:0,
+        topic:"Thermoregulation"
+    },
+    {
+        q:"Normal skin texture feels:",
+        options:["Rough","Smooth and firm","Sticky","Fragile"],
+        answer:1,
+        topic:"Skin"
+    },
+    {
+        q:"Thickened calluses are normal on:",
+        options:["Abdomen","Face","Palms and soles","Back"],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Cherry angiomas are:",
+        options:[
+            "Large painful lesions",
+            "Blue nodules",
+            "Small bright red raised dots",
+            "Cancerous"
+        ],
+        answer:2,
+        topic:"Skin"
+    },
+    {
+        q:"Normal nail base angle is about:",
+        options:["90°","120°","160°","200°"],
+        answer:2,
+        topic:"Nails"
+    },
+    {
+        q:"Clubbing of nails occurs with:",
+        options:[
+            "Dehydration",
+            "Congenital cyanotic heart disease",
+            "Vitiligo",
+            "Xerosis"
+        ],
+        answer:1,
+        topic:"Nails"
+    },
+    {
+        q:"Normal capillary refill time is:",
+        options:[">10 seconds","5–7 seconds","Instant to a few seconds","Absent"],
+        answer:2,
+        topic:"Peripheral"
+    },
+    {
+        q:"Hemoptysis refers to:",
+        options:["Normal sputum","Abnormal sputum"],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"White or clear mucoid sputum is characteristic of:",
+        options:["Bacterial pneumonia","Viral infections or chronic bronchitis","Tuberculosis","Pulmonary embolism"],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"Dyspnea in hospitalized patients is:",
+        options:["Rare","Common","Only occurs with heart failure","Only occurs at night"],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"Orthopnea is:",
+        options:[
+            "Shortness of breath when lying flat",
+            "Shortness of breath with exertion",
+            "Shortness of breath at rest",
+            "Coughing up blood"
+        ],
+        answer:0,
+        topic:"Respiratory"
+    },
+    {
+        q:"The correct sequence for respiratory examination is:",
+        options:[
+            "Inspection → Palpation → Percussion → Auscultation",
+            "Palpation → Inspection → Auscultation → Percussion",
+            "Auscultation → Percussion → Palpation → Inspection",
+            "Percussion → Inspection → Palpation → Auscultation"
+        ],
+        answer:0,
+        topic:"Lungs"
+    },
+    {
+        q:"Barrel chest is characterized by:",
+        options:[
+            "Decreased AP-to-transverse diameter",
+            "Ribs sloping downward",
+            "Equal AP-to-transverse diameter with horizontal ribs",
+            "Sunken sternum"
+        ],
+        answer:2,
+        topic:"Thorax"
+    },
+    {
+        q:"Barrel chest is associated with:",
+        options:["Normal aging","Chronic emphysema","Asthma","All of the above"],
+        answer:3,
+        topic:"Thorax"
+    },
+    {
+        q:"Scoliosis is:",
+        options:[
+            "Exaggerated posterior curvature of thoracic spine",
+            "Lateral S-shaped curvature of thoracic and lumbar spine",
+            "Forward protrusion of sternum",
+            "Hyperinflation of lungs"
+        ],
+        answer:1,
+        topic:"Spine"
+    },
+    {
+        q:"Kyphosis is:",
+        options:[
+            "Forward protrusion of sternum",
+            "Sunken sternum",
+            "Exaggerated posterior curvature of thoracic spine",
+            "Lateral curvature of lumbar spine"
+        ],
+        answer:2,
+        topic:"Spine"
+    },
+    {
+        q:"Hyperresonance on percussion indicates:",
+        options:[
+            "Normal lung tissue",
+            "Fluid in lungs",
+            "Too much air in lungs (hyperinflation)",
+            "Solid mass"
+        ],
+        answer:2,
+        topic:"Lungs"
+    },
+    {
+        q:"Symmetric chest expansion is confirmed by placing hands at:",
+        options:["T1–T2","T5–T6","T9–T10","L1–L2"],
+        answer:2,
+        topic:"Lungs"
+    },
+    {
+        q:"Crackles are:",
+        options:["Normal","Abnormal"],
+        answer:1,
+        topic:"Lungs"
+    },
+    {
+        q:"AP-to-transverse diameter ratio in adults:",
+        options:["0.50–0.55","0.60–0.65","0.70–0.75","0.80–0.85"],
+        answer:2,
+        topic:"Lungs"
+    },
+    {
+        q:"AP-to-transverse ratio increases with:",
+        options:["Age","Exercise","Fever","Infection"],
+        answer:0,
+        topic:"Lungs"
+    },
+    {
+        q:"Tachypnea refers to:",
+        options:["Slow breathing","Fast breathing","Periodic breathing","Shortness of breath only at night"],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"Bradypnea refers to:",
+        options:["Slow breathing","Fast breathing","Wheezing","Coughing"],
+        answer:0,
+        topic:"Respiratory"
+    },
+    {
+        q:"Periodic breathing is:",
+        options:[
+            "Normal in adults",
+            "Alternating periods of apnea and hyperventilation",
+            "Only seen in sleep apnea",
+            "Sign of asthma"
+        ],
+        answer:1,
+        topic:"Respiratory"
+    },
+    {
+        q:"Pectus Carinatum is characterized by:",
+        options:[
+            "Sunken sternum and adjacent cartilages",
+            "Forward protrusion of the sternum with ribs sloping back at either side",
+            "Barrel-shaped chest",
+            "Lateral S-shaped curvature of spine"
+        ],
+        answer:1,
+        topic:"Thorax"
+    },
+    {
+        q:"Wheeze is characterized by:",
+        options:[
+            "Low-pitched sound, normal finding",
+            "High-pitched sound due to diffuse airway obstruction (e.g., acute asthma)",
+            "Discontinuous popping sound on inspiration",
+            "Normal expiratory sound"
+        ],
+        answer:1,
+        topic:"Lungs"
+    },
+    {
+        q:"Nocturia in a patient with heart failure occurs because:",
+        options:[
+            "The person drinks more fluids at night",
+            "Recumbency at night promotes fluid resorption and excretion",
+            "Kidney function decreases at night",
+            "Heart rate increases at night"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"When palpating the carotid arteries, you should:",
+        options:[
+            "Palpate both arteries simultaneously",
+            "Palpate only one carotid artery at a time",
+            "Avoid palpation completely",
+            "Palpate lightly at the same time"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"The optimal position to inspect the jugular venous pulse is:",
+        options:[
+            "Standing upright",
+            "Supine at 0 degrees",
+            "Supine at 30–45 degrees",
+            "Sitting fully upright"
+        ],
+        answer:2,
+        topic:"Cardio"
+    },
+    {
+        q:"The aortic valve area is best auscultated at:",
+        options:[
+            "Second right interspace",
+            "Second left interspace",
+            "Left lower sternal border",
+            "Fifth interspace at left midclavicular line"
+        ],
+        answer:0,
+        topic:"Cardio"
+    },
+    {
+        q:"The pulmonic valve area is auscultated at:",
+        options:[
+            "Second right interspace",
+            "Second left interspace",
+            "Left lower sternal border",
+            "Fifth interspace at left midclavicular line"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"The tricuspid valve area is located at:",
+        options:[
+            "Second right interspace",
+            "Second left interspace",
+            "Left lower sternal border",
+            "Fifth interspace at left midclavicular line"
+        ],
+        answer:2,
+        topic:"Cardio"
+    },
+    {
+        q:"The mitral valve area is located at:",
+        options:[
+            "Second right interspace",
+            "Second left interspace",
+            "Left lower sternal border",
+            "Fifth interspace at left midclavicular line"
+        ],
+        answer:3,
+        topic:"Cardio"
+    },
+    {
+        q:"The first heart sound (S1) is caused by:",
+        options:[
+            "Closure of the semilunar valves",
+            "Closure of the AV valves",
+            "Ventricular filling",
+            "Atrial contraction"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"The second heart sound (S2) is caused by:",
+        options:[
+            "Closure of the semilunar valves",
+            "Closure of the AV valves",
+            "Ventricular filling",
+            "Atrial contraction"
+        ],
+        answer:0,
+        topic:"Cardio"
+    },
+    {
+        q:"To detect diastolic filling sounds, you should:",
+        options:[
+            "Listen only in the supine position",
+            "Roll the patient toward their left side and use the bell at the apex",
+            "Listen with the diaphragm at the base",
+            "Only palpate the apex"
+        ],
+        answer:1,
+        topic:"Cardio"
+    },
+    {
+        q:"The modified Allen test is used to:",
+        options:[
+            "Measure blood pressure",
+            "Assess patency of radial and ulnar arteries and collateral circulation to the hand",
+            "Detect heart murmurs",
+            "Evaluate venous return"
+        ],
+        answer:1,
+        topic:"Peripheral"
+    },
+    {
+        q:"Normal color return in the feet after comparison should be:",
+        options:[
+            "5 seconds or less",
+            "10 seconds or less",
+            "15 seconds or less",
+            "20 seconds or less"
+        ],
+        answer:1,
+        topic:"Peripheral"
+    },
+    {
+        q:"A Doppler ultrasonic probe is used to:",
+        options:[
+            "Detect a weak peripheral pulse",
+            "Monitor blood pressure in infants or children",
+            "Measure low blood pressure or blood pressure in a lower extremity",
+            "All of the above"
+        ],
+        answer:3,
+        topic:"Peripheral"
+    },
+    {
+        q:"A thrill is:",
+        options:[
+            "A type of heart sound heard with a stethoscope",
+            "A palpable vibration that feels like the throat of a purring cat",
+            "A normal finding in all adults",
+            "A sign of weak pulses"
+        ],
+        answer:1,
+        topic:"Cardio"
+    }
+];
+</script>
+
+<script>
+let currentMode="quiz";
+let quizQuestions=[];
+let currentIndex=0;
+let score=0;
+let combo=0;
+let bestCombo=0;
+let totalAnswered=0;
+let totalCorrect=0;
+let xp=0;
+let level=1;
+let timerSeconds=0;
+let timerId=null;
+let flashIndex=0;
+let showBack=false;
+let voices=[];
+let currentVoice=null;
+let lastMouseX=0,lastMouseY=0;
+
+function shuffleArray(arr){
+    for(let i=arr.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [arr[i],arr[j]]=[arr[j],arr[i]];
+    }
+    return arr;
+}
+function clamp(n,min,max){return Math.min(max,Math.max(min,n));}
+
+function init(){
+    document.getElementById("modeSelect").addEventListener("change",e=>{
+        currentMode=e.target.value;
+        if(currentMode==="quiz")switchTabs("quizTab");
+        else if(currentMode==="flash")switchTabs("flashTab");
+        else switchTabs("reviewTab");
+    });
+    document.querySelectorAll(".tab-btn").forEach(btn=>{
+        btn.addEventListener("click",()=>{
+            document.querySelectorAll(".tab-btn").forEach(b=>b.classList.remove("active"));
+            btn.classList.add("active");
+            switchTabs(btn.dataset.tab);
+            if(btn.dataset.tab==="quizTab")currentMode="quiz";
+            if(btn.dataset.tab==="flashTab")currentMode="flash";
+            if(btn.dataset.tab==="reviewTab")currentMode="review";
+        });
+    });
+
+    document.getElementById("startBtn").addEventListener("click",startSession);
+    document.getElementById("nextBtn").addEventListener("click",()=>nextQuestion());
+    document.getElementById("skipBtn").addEventListener("click",()=>nextQuestion());
+
+    document.getElementById("flashPrev").addEventListener("click",()=>{
+        if(!quizQuestions.length)return;
+        flashIndex=(flashIndex-1+quizQuestions.length)%quizQuestions.length;
+        showBack=false;
+        renderFlash();
+    });
+    document.getElementById("flashNext").addEventListener("click",()=>{
+        if(!quizQuestions.length)return;
+        flashIndex=(flashIndex+1)%quizQuestions.length;
+        showBack=false;
+        renderFlash();
+    });
+    document.getElementById("flashFlip").addEventListener("click",()=>{
+        if(!quizQuestions.length)return;
+        showBack=!showBack;
+        renderFlash();
+    });
+
+    initTTS();
+    initAmerMouse();
+    updatePetUI();
+}
+
+function switchTabs(id){
+    document.querySelectorAll(".mode-panel").forEach(p=>p.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function startSession(){
+    if(!questionBank || !questionBank.length){alert("Question bank missing.");return;}
+    const qCount=parseInt(document.getElementById("qCount").value,10)||20;
+    const maxQ=clamp(qCount,5,150);
+    const totalAvailable=questionBank.length;
+    const actualQ=Math.min(maxQ,totalAvailable);
+    quizQuestions=shuffleArray([...questionBank]).slice(0,actualQ);
+
+    currentIndex=0;
+    score=0;
+    combo=0;
+    bestCombo=0;
+    totalAnswered=0;
+    totalCorrect=0;
+    updateStatsUI();
+
+    const tInput=parseInt(document.getElementById("timerInput").value,10)||0;
+    timerSeconds=Math.max(0,tInput);
+    startTimer();
+
+    document.getElementById("qTotal").textContent=quizQuestions.length;
+    renderQuestion();
+    flashIndex=0;
+    showBack=false;
+    renderFlash();
+    renderReview();
+
+    if(currentMode==="flash")switchTabs("flashTab");
+    else if(currentMode==="review")switchTabs("reviewTab");
+    else switchTabs("quizTab");
+}
+
+function renderQuestion(){
+    if(!quizQuestions.length)return;
+    const qObj=quizQuestions[currentIndex];
+    document.getElementById("qIndex").textContent=currentIndex+1;
+    document.getElementById("questionText").textContent=qObj.q;
+    document.getElementById("explanation").textContent="";
+    const container=document.getElementById("answersContainer");
+    container.innerHTML="";
+    const letters=["A","B","C","D","E","F"];
+    qObj.options.forEach((opt,idx)=>{
+        const div=document.createElement("div");
+        div.className="answer-option";
+        div.dataset.index=idx;
+        div.innerHTML=`<span class="answer-letter">${letters[idx]||""}</span><span>${opt}</span>`;
+        div.addEventListener("click",()=>selectAnswer(idx));
+        container.appendChild(div);
+    });
+    const progress=((currentIndex)/quizQuestions.length)*100;
+    document.getElementById("progressInner").style.width=progress+"%";
+}
+
+function renderReview(){
+    const list=document.getElementById("reviewList");
+    list.innerHTML="";
+    const letters=["A","B","C","D","E","F"];
+    quizQuestions.forEach((q,i)=>{
+        const div=document.createElement("div");
+        div.style.border="1px solid #1f2937";
+        div.style.borderRadius="8px";
+        div.style.padding="6px 8px";
+        let html=`<div style="color:#e5e7eb;font-weight:600;margin-bottom:2px;">${i+1}. ${q.q}</div>`;
+        html+="<ul style='list-style:none;margin-left:4px;margin-top:2px;'>";
+        q.options.forEach((opt,idx)=>{
+            const isCorrect=idx===q.answer;
+            html+=`<li style="margin-bottom:1px;color:${isCorrect?"#bbf7d0":"#e5e7eb"};">${letters[idx]}. ${opt}${isCorrect?" ✓":""}</li>`;
+        });
+        html+="</ul>";
+        div.innerHTML=html;
+        list.appendChild(div);
+    });
+}
+
+function playBeep(freq,duration,type="sine",volume=0.2){
+    if(!window.AudioContext && !window.webkitAudioContext)return;
+    const AudioCtx=window.AudioContext||window.webkitAudioContext;
+    const ctx=playBeep.ctx||(playBeep.ctx=new AudioCtx());
+    const osc=ctx.createOscillator();
+    const gain=ctx.createGain();
+    osc.type=type;
+    osc.frequency.value=freq;
+    gain.gain.value=volume;
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start();
+    osc.stop(ctx.currentTime+duration/1000);
+}
+function playCorrectSound(){
+    playBeep(880,120,"triangle",0.25);
+    setTimeout(()=>playBeep(1320,120,"triangle",0.2),110);
+}
+function playIncorrectSound(){
+    playBeep(220,150,"sawtooth",0.22);
+}
+function triggerCelebration(){
+    const c=document.getElementById("celebration");
+    c.classList.add("show");
+    setTimeout(()=>c.classList.remove("show"),650);
+}
+
+function selectAnswer(selectedIdx){
+    const qObj=quizQuestions[currentIndex];
+    const correctIdx=qObj.answer;
+    const options=document.querySelectorAll(".answer-option");
+    options.forEach(o=>o.classList.remove("correct","incorrect"));
+    options.forEach(o=>{
+        const idx=parseInt(o.dataset.index,10);
+        if(idx===correctIdx) o.classList.add("correct");
+        if(idx===selectedIdx && idx!==correctIdx) o.classList.add("incorrect");
+    });
+
+    totalAnswered++;
+    let gainedXP=0;
+    if(selectedIdx===correctIdx){
+        combo++;
+        bestCombo=Math.max(bestCombo,combo);
+        score+=10+combo;
+        totalCorrect++;
+        gainedXP=5+combo;
+        playCorrectSound();
+        if(combo>0 && combo%3===0){triggerCelebration();}
+    }else{
+        combo=0;
+        score=Math.max(0,score-2);
+        gainedXP=1;
+        playIncorrectSound();
+    }
+    xp+=gainedXP;
+    level=1+Math.floor(xp/80);
+    updateStatsUI();
+    updatePetUI();
+
+    const explanation=document.getElementById("explanation");
+    if(selectedIdx===correctIdx){
+        explanation.textContent="Correct. Keep going.";
+    }else{
+        explanation.textContent="Correct answer: "+qObj.options[correctIdx];
+    }
+}
+
+function nextQuestion(){
+    if(!quizQuestions.length)return;
+    if(currentIndex<quizQuestions.length-1){
+        currentIndex++;
+        renderQuestion();
+        showBack=false;
+        renderFlash();
+    }else{
+        endQuiz();
+    }
+}
+
+function endQuiz(){
+    stopTimer();
+    const acc=totalAnswered?Math.round((totalCorrect/totalAnswered)*100):0;
+    alert(`Session finished.
+Questions answered: ${totalAnswered}
+Correct: ${totalCorrect}
+Accuracy: ${acc}%
+Score: ${score}
+XP: ${xp} (Level ${level})`);
+}
+
+function startTimer(){
+    stopTimer();
+    const tv=document.getElementById("timerVal");
+    const pill=document.getElementById("timerPill");
+    if(timerSeconds<=0){
+        tv.textContent="∞";
+        pill.classList.remove("timer-danger");
+        return;
+    }
+    updateTimerDisplay();
+    timerId=setInterval(()=>{
+        if(timerSeconds>0){
+            timerSeconds--;
+            updateTimerDisplay();
+        }else{
+            endQuiz();
+        }
+    },1000);
+}
+function stopTimer(){
+    if(timerId){clearInterval(timerId);timerId=null;}
+}
+function updateTimerDisplay(){
+    const pill=document.getElementById("timerPill");
+    const tv=document.getElementById("timerVal");
+    const min=Math.floor(timerSeconds/60);
+    const sec=timerSeconds%60;
+    tv.textContent=`${min}:${sec.toString().padStart(2,"0")}`;
+    if(timerSeconds<=30){pill.classList.add("timer-danger");}
+    else{pill.classList.remove("timer-danger");}
+}
+
+function updateStatsUI(){
+    document.getElementById("scoreVal").textContent=score;
+    document.getElementById("comboVal").textContent=combo;
+    document.getElementById("bestComboVal").textContent=bestCombo;
+    document.getElementById("xpVal").textContent=xp;
+    document.getElementById("levelVal").textContent=level;
+    const acc=totalAnswered?Math.round((totalCorrect/totalAnswered)*100):0;
+    document.getElementById("accVal").textContent=acc+"%";
+}
+function updatePetUI(){
+    const acc=totalAnswered?(totalCorrect/totalAnswered):0;
+    const petMoodText=document.getElementById("petMoodText");
+    const petBar=document.getElementById("petBarInner");
+    const petBadge=document.getElementById("petBadge");
+    const petName=document.getElementById("petName");
+    const mouth=document.getElementById("petMouth");
+    const face=document.getElementById("petFace");
+    const levelStage=level>=5?"Evolved":level>=3?"Adult":"Egg";
+    let mood="Calm";
+    if(acc>=0.85 && combo>=3){mood="On fire";}
+    else if(acc>=0.7){mood="Focused";}
+    else if(acc>=0.5){mood="Learning";}
+    else{mood="Sleepy";}
+    petMoodText.textContent=mood;
+    petBar.style.width=clamp(acc*100,0,100)+"%";
+    petBadge.textContent=levelStage;
+    if(levelStage==="Egg")petName.textContent="Pulse Egg";
+    else if(levelStage==="Adult")petName.textContent="Pulse Fox";
+    else petName.textContent="Aurora Dragon";
+    if(mood==="On fire"){
+        mouth.style.borderBottomColor="#16a34a";
+        face.style.boxShadow="0 0 16px rgba(34,197,94,0.9)";
+    }else if(mood==="Focused"){
+        mouth.style.borderBottomColor="#0ea5e9";
+        face.style.boxShadow="0 0 12px rgba(56,189,248,0.7)";
+    }else if(mood==="Learning"){
+        mouth.style.borderBottomColor="#facc15";
+        face.style.boxShadow="0 0 8px rgba(250,204,21,0.6)";
+    }else{
+        mouth.style.borderBottomColor="#6b7280";
+        face.style.boxShadow="0 0 4px rgba(148,163,184,0.5)";
+    }
+}
+
+function renderFlash(){
+    const front=document.getElementById("flashFront");
+    const back=document.getElementById("flashBack");
+    const meta=document.getElementById("flashMeta");
+    const text=document.getElementById("flashText");
+    if(!quizQuestions.length){
+        front.style.display="none";
+        back.style.display="none";
+        meta.style.display="none";
+        text.style.display="block";
+        text.textContent="Start a session first, then flashcards will be available.";
+        return;
+    }
+    const qObj=quizQuestions[flashIndex];
+    text.style.display="none";
+    front.style.display=showBack?"none":"flex";
+    back.style.display=showBack?"flex":"none";
+    meta.style.display="flex";
+    front.textContent=qObj.q;
+    back.textContent="Answer: "+qObj.options[qObj.answer];
+    document.getElementById("flashIndex").textContent=(flashIndex+1)+" / "+quizQuestions.length;
+    document.getElementById("flashTag").textContent=qObj.topic||"General";
+}
+
+/* TTS */
+function initTTS(){
+    const voiceSelect=document.getElementById("voiceSelect");
+    function loadVoices(){
+        voices=(window.speechSynthesis?speechSynthesis.getVoices():[]).filter(v=>v.lang.startsWith("en"));
+        voiceSelect.innerHTML="";
+        voices.forEach((v,i)=>{
+            const opt=document.createElement("option");
+            opt.value=i;
+            opt.textContent=v.name+" ("+v.lang+")";
+            voiceSelect.appendChild(opt);
+        });
+        if(voices.length){
+            voiceSelect.selectedIndex=0;
+            currentVoice=voices[0];
+        }
+    }
+    if(typeof speechSynthesis!=="undefined"){
+        loadVoices();
+        speechSynthesis.onvoiceschanged=loadVoices;
+    }
+    voiceSelect.addEventListener("change",()=>{
+        const idx=voiceSelect.value;
+        currentVoice=voices[idx]||null;
+    });
+
+    const rateRange=document.getElementById("rateRange");
+    const pitchRange=document.getElementById("pitchRange");
+    const volRange=document.getElementById("volRange");
+    const rateLabel=document.getElementById("rateLabel");
+    const pitchLabel=document.getElementById("pitchLabel");
+    const volLabel=document.getElementById("volLabel");
+    rateRange.addEventListener("input",()=>rateLabel.textContent=(+rateRange.value).toFixed(2));
+    pitchRange.addEventListener("input",()=>pitchLabel.textContent=(+pitchRange.value).toFixed(2));
+    volRange.addEventListener("input",()=>volLabel.textContent=(+volRange.value).toFixed(2));
+
+    document.getElementById("speakBtn").addEventListener("click",()=>{
+        speakCurrent(true,true);
+    });
+    document.getElementById("speakQuestionOnly").addEventListener("click",()=>{
+        speakCurrent(true,false);
+    });
+    document.getElementById("speakAnswersOnly").addEventListener("click",()=>{
+        speakCurrent(false,true);
+    });
+    document.getElementById("testVoice").addEventListener("click",()=>{
+        speakText("Testing English voice settings for your Final Physical Assessment self test.");
+    });
+    document.getElementById("stopSpeak").addEventListener("click",()=>{
+        if(window.speechSynthesis){speechSynthesis.cancel();}
+    });
+}
+function speakCurrent(includeQuestion,includeOptions){
+    if(!quizQuestions.length){
+        speakText("Start the quiz first to read the question and options.");
+        return;
+    }
+    const qObj=quizQuestions[currentIndex];
+    let text="";
+    if(includeQuestion) text+="Question: "+qObj.q+". ";
+    if(includeOptions){
+        const letters=["A","B","C","D","E","F"];
+        text+="Options: ";
+        qObj.options.forEach((opt,idx)=>{
+            text+=letters[idx]+": "+opt+". ";
+        });
+    }
+    if(!text) return;
+    speakText(text);
+}
+function speakText(text){
+    if(!window.speechSynthesis)return;
+    speechSynthesis.cancel();
+    const utter=new SpeechSynthesisUtterance(text);
+    utter.lang="en-US";
+    if(currentVoice)utter.voice=currentVoice;
+    utter.rate=parseFloat(document.getElementById("rateRange").value);
+    utter.pitch=parseFloat(document.getElementById("pitchRange").value);
+    utter.volume=parseFloat(document.getElementById("volRange").value);
+    speechSynthesis.speak(utter);
+}
+
+/* AMER ALSHARIF mouse & click hearts */
+function initAmerMouse(){
+    const badge=document.getElementById("amerMouse");
+    document.addEventListener("mousemove",e=>{
+        lastMouseX=e.clientX;
+        lastMouseY=e.clientY;
+    });
+    badge.addEventListener("click",()=>{
+        const div=document.createElement("div");
+        div.className="amer-flash";
+        div.style.left=lastMouseX+"px";
+        div.style.top=lastMouseY+"px";
+        div.innerHTML=`AMER ALSHARIF <span class="hearts">❤️❤️❤️</span>`;
+        document.body.appendChild(div);
+        setTimeout(()=>div.remove(),1100);
+    });
+}
+
+window.addEventListener("load",init);
+</script>
+</body>
+</html>
